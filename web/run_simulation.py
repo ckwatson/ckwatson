@@ -1,5 +1,4 @@
 import logging
-from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 from gevent import sleep
@@ -32,11 +31,11 @@ def score_user_answer(true_data: np.ndarray, user_data: np.ndarray) -> float:
 
 
 def simulate_experiments_and_plot(
-    data: Dict,
-    puzzle_definition: Dict,
+    data: dict,
+    puzzle_definition: dict,
     temperature: float,
     diag: bool = False,
-) -> Tuple[str, str, float]:
+) -> tuple[str, str, float]:
     """
     Simulate the puzzle and draw plots.
     """
@@ -161,7 +160,7 @@ def simulate_experiments_and_plot(
 
     logger.info("             simulating...")
     # if we are simulating the true_model then solution argument is none
-    user_data: Optional[np.ndarray] = run_proposed_experiment(
+    user_data: np.ndarray | None = run_proposed_experiment(
         data["jobID"], this_condition, this_solution, true_data, diag=diag
     )
     if user_data is None:
@@ -183,11 +182,11 @@ def simulate_experiments_and_plot(
 
 
 def make_reaction_mechanism_for_reagent(
-    is_each_involved: List[bool],
+    is_each_involved: list[bool],
     job_id: str,
-    puzzle_definition: Dict,
+    puzzle_definition: dict,
     reagent: str,
-    species_list: List[str],
+    species_list: list[str],
 ):
     """
     Make a reaction mechanism for the natural reaction of the reagent when sitting idle in a canister/beaker.
