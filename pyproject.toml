@@ -22,8 +22,16 @@ dependencies = [
     "flask-caching>=2.3.1",
 ]
 
-[tool.isort]
-profile = "black"
+[tool.ruff]
+target-version = "py313"
+extend-exclude = ["kernel", "puzzles"]
+
+[tool.ruff.lint]
+# Ruff defaults, plus import sorting (was isort) and syntax upgrades (was pyupgrade).
+extend-select = ["I", "UP"]
+# The Flask layer deliberately catches broad exceptions to return JSON errors; it is
+# going away in the static-site migration, so do not churn it for these rules.
+extend-ignore = ["BLE001", "S110"]
 
 [dependency-groups]
 dev = [
