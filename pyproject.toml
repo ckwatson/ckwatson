@@ -2,19 +2,20 @@
 name = "ckwatson"
 version = "0.1.0"
 description = "Web GUI for CKWatson."
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 dependencies = [
-    "flask-sse~=0.2.1",
-    "flask-compress~=1.4.0",
-    "colored-traceback~=0.3.0",
-    "gunicorn~=20.0.4",
-    "gevent~=25.5.1",
-    "flask~=3.1.1",
-    "matplotlib~=3.7.0",
-    "scipy~=1.8.0",
-    "jsonschema~=3.2.0",
-    "colorlog~=4.6.2",
-    "jinja2>=2.11.3",
+    "flask-sse>=0.2.1",
+    "flask-compress>=1.17",
+    "colored-traceback>=0.4",
+    "gunicorn>=23.0",
+    "gevent>=25.5.1",
+    "flask>=3.1.1",
+    "matplotlib>=3.10",
+    "numpy>=2.1",
+    "scipy>=1.15",
+    "jsonschema>=4.23",
+    "colorlog>=6.9",
+    "jinja2>=3.1",
     "humanize>=4.12.3",
     "tabulate>=0.9.0",
     "flask-limiter>=3.12",
