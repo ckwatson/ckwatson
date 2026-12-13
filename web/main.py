@@ -1,5 +1,3 @@
-#!/usr/local/bin/python3.5
-
 import datetime as dt
 import hashlib
 import json
@@ -81,12 +79,12 @@ def create_app():
     # Flask-Caching setup (use Redis if available, else simple cache)
     if is_redis_available:
         cache_config = {
-            "CACHE_TYPE": "redis",
+            "CACHE_TYPE": "RedisCache",
             "CACHE_REDIS_URL": app.config["REDIS_URL"],
             "CACHE_DEFAULT_TIMEOUT": 3600,
         }
     else:
-        cache_config = {"CACHE_TYPE": "simple", "CACHE_DEFAULT_TIMEOUT": 3600}
+        cache_config = {"CACHE_TYPE": "SimpleCache", "CACHE_DEFAULT_TIMEOUT": 3600}
     cache = Cache(app, config=cache_config)
     app.register_blueprint(sse, url_prefix="/stream")
     return app, is_redis_available, limiter, cache

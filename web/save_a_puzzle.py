@@ -4,7 +4,6 @@ import os
 import re
 import tempfile
 from pathlib import Path
-from typing import Dict, List
 
 from flask import jsonify
 
@@ -17,7 +16,7 @@ def _error(message: str):
     return jsonify(status="danger", message=message)
 
 
-def _validate_lengths(data) -> List[str]:
+def _validate_lengths(data) -> list[str]:
     errors = []
     n_species = len(data.get("speciesNames", []))
     if len(data.get("speciesIfReactants", [])) != n_species:
@@ -34,9 +33,9 @@ def _validate_lengths(data) -> List[str]:
     return errors
 
 
-def _validate_species_and_reactions(data) -> List[str]:
+def _validate_species_and_reactions(data) -> list[str]:
     errors = []
-    species_names: List[str] = data.get("speciesNames", [])
+    species_names: list[str] = data.get("speciesNames", [])
     # ensure uniqueness
     if len(set(species_names)) != len(species_names):
         errors.append("speciesNames must be unique.")
@@ -150,7 +149,7 @@ def save_a_puzzle(data):
         return _error("Error occurred. Can't save.")
 
 
-def convert_reactions_to_coefficients(reactions, species_name_to_id: Dict[str, int]):
+def convert_reactions_to_coefficients(reactions, species_name_to_id: dict[str, int]):
     """Convert list of symbolic reactions into coefficient matrix.
 
     Each reaction is a 4-length list: [R1, R2, P1, P2]; blanks treated as absent.
