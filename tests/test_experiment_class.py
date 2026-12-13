@@ -8,7 +8,7 @@ from kernel.engine.experiment_class import Experiment
 @pytest.fixture
 def exp():
     mech = mock_reaction_mechanism()
-    exp = Experiment(mech, input_temp=25)
+    exp = Experiment(mech, input_temp=298.15)
     # Simulate a time array and reaction profile
     exp.time_array = np.linspace(0, 10, 11)
     exp.reaction_profile = np.array([[i, i * 2] for i in range(11)])

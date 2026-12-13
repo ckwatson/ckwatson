@@ -38,14 +38,14 @@ def reactions_from_coefficients(puzzle: dict) -> list[list[str]]:
 
 def run(puzzle_name: str, reactions: list[list[str]]):
     puzzle = load_puzzle(puzzle_name)
-    temperature = 25.0
+    temperature = 298.15
     data = {
         "jobID": f"test-{puzzle_name}",
         "puzzle": puzzle_name,
         "reactions": reactions,
         "temperature": temperature,
         "conditions": [
-            {"name": reagent, "amount": 1.0, "temperature": 25.0}
+            {"name": reagent, "amount": 1.0, "temperature": 298.15}
             for reagent in puzzle["reagentPERs"]
         ],
     }
