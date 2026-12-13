@@ -33,6 +33,11 @@ extend-select = ["I", "UP"]
 # going away in the static-site migration, so do not churn it for these rules.
 extend-ignore = ["BLE001", "S110"]
 
+[tool.ruff.lint.isort]
+# Name these explicitly: CI's lint job does not check out the kernel submodule, and
+# without the folder Ruff would sort `kernel` imports as third-party.
+known-first-party = ["kernel", "web"]
+
 [dependency-groups]
 dev = [
     "coverage-badge>=1.1.2",
